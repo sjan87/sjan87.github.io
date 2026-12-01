@@ -1,2 +1,3 @@
-# sjan87.github.io
-Jan Scheidegger – Travel &amp; Photography
+# Jan Scheidegger
+
+Travel & Photography
