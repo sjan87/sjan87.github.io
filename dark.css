@@ -264,7 +264,7 @@ video {
 .explore-section__intro {
   max-width: 590px;
   margin: 13px 0 0;
-  color: var(--muted);
+  color: #c1c8d3;
   font-size: 15px;
   line-height: 1.75;
 }
@@ -309,18 +309,17 @@ video {
   line-height: 1.5;
 }
 .explore-row__link {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 16px;
+  display: inline-flex;
   align-items: center;
-  column-gap: 10px;
+  justify-content: space-between;
+  gap: 16px;
   grid-column: 2;
   grid-row: 2;
   justify-self: start;
   width: 220px;
   max-width: 100%;
-  min-width: 0;
   box-sizing: border-box;
-  white-space: normal;
+  white-space: nowrap;
   padding: 10px 13px;
   border: 1px solid rgba(184,76,224,.55);
   border-radius: 5px;
@@ -328,23 +327,7 @@ video {
   background: rgba(125,57,189,.12);
   font-size: 12px;
   font-weight: 700;
-  line-height: 1.25;
   transition: background .2s, border-color .2s, transform .2s;
-}
-.explore-row__link > span:first-child {
-  display: block;
-  min-width: 0;
-  white-space: normal;
-  overflow-wrap: normal;
-  word-break: normal;
-}
-.explore-row__link .explore-section__arrow {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: end;
-  align-self: center;
-  line-height: 1;
-  white-space: nowrap;
 }
 .explore-row__link:hover {
   background: rgba(125,57,189,.25);
@@ -354,7 +337,7 @@ video {
 .explore-section__arrow { color: #d46bef; font-size: 16px; }
 .explore-section__note {
   margin: 20px 0 0;
-  color: #8992a1;
+  color: #c1c8d3;
   font-size: 11px;
   letter-spacing: .2px;
 }
@@ -377,16 +360,12 @@ video {
   }
   .explore-row__body { flex: none; }
   .explore-row__link {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 16px;
     width: 100%;
-    max-width: 100%;
-    min-width: 0;
     flex: none;
-    column-gap: 8px;
-    padding: 9px 10px;
+    gap: 6px;
+    padding: 9px 9px;
     font-size: 11px;
-    white-space: normal;
+    white-space: nowrap;
   }
 }
 @media (max-width: 620px) {
@@ -402,7 +381,7 @@ video {
   .explore-row__image { height: 76px; }
   .explore-row__body h3 { font-size: 15px; line-height: 1.25; }
   .explore-row__body p { font-size: 12px; }
-  .explore-row__link { font-size: 10px; padding: 8px 9px; column-gap: 8px; }
+  .explore-row__link { font-size: 10px; padding: 8px; }
 }
 
 /* EXPLORE spacing: keep the gap above and below the panel visually equal.
@@ -416,3 +395,8 @@ video {
     padding-bottom: 6px;
   }
 }
+
+
+/* Affiliate title: white word, violet punctuation only. */
+.explore-section__heading h2 .explore-title-word { color: var(--text); }
+.explore-section__heading h2 .explore-title-period { color: var(--accent); }
