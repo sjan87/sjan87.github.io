@@ -270,19 +270,15 @@ video {
 }
 .explore-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
   margin-top: 26px;
 }
 .explore-row {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  grid-template-rows: auto auto;
+  display: flex;
   align-items: center;
-  column-gap: 16px;
-  row-gap: 10px;
+  gap: 20px;
   min-width: 0;
-  padding: 12px;
+  padding: 12px 16px 12px 12px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: rgba(7,11,18,.42);
@@ -291,12 +287,11 @@ video {
   display: block;
   width: 96px;
   height: 76px;
-  grid-column: 1;
-  grid-row: 1 / span 2;
+  flex: 0 0 96px;
   object-fit: cover;
   border-radius: 3px;
 }
-.explore-row__body { min-width: 0; grid-column: 2; grid-row: 1; }
+.explore-row__body { min-width: 0; flex: 1 1 auto; }
 .explore-row__body h3 {
   margin: 0 0 3px;
   font: 700 19px/1.25 "Manrope", sans-serif;
@@ -313,13 +308,9 @@ video {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  grid-column: 2;
-  grid-row: 2;
-  justify-self: start;
-  width: 220px;
-  max-width: 100%;
+  flex: 0 0 190px;
+  width: 190px;
   box-sizing: border-box;
-  white-space: nowrap;
   padding: 10px 13px;
   border: 1px solid rgba(184,76,224,.55);
   border-radius: 5px;
@@ -342,31 +333,9 @@ video {
   letter-spacing: .2px;
 }
 @media (max-width: 760px) {
-  .explore-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .explore-row {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    padding: 10px;
-  }
-  .explore-row__image {
-    width: 100%;
-    height: 92px;
-    flex: none;
-  }
-  .explore-row__body { flex: none; }
-  .explore-row__link {
-    width: 100%;
-    flex: none;
-    gap: 6px;
-    padding: 9px 9px;
-    font-size: 11px;
-    white-space: nowrap;
-  }
+  .explore-row { gap: 14px; }
+  .explore-row__image { width: 82px; height: 70px; flex-basis: 82px; }
+  .explore-row__link { flex-basis: 190px; width: 190px; gap: 9px; padding: 9px 10px; font-size: 11px; }
 }
 @media (max-width: 620px) {
   .explore-section {
@@ -377,11 +346,12 @@ video {
     padding: 25px 21px;
   }
   .explore-list { gap: 10px; margin-top: 22px; }
-  .explore-row { padding: 9px; gap: 9px; }
-  .explore-row__image { height: 76px; }
-  .explore-row__body h3 { font-size: 15px; line-height: 1.25; }
+  .explore-row { gap: 12px; padding: 10px; flex-wrap: wrap; }
+  .explore-row__image { width: 72px; height: 64px; flex-basis: 72px; }
+  .explore-row__body { flex: 1 1 calc(100% - 90px); }
+  .explore-row__body h3 { font-size: 17px; }
   .explore-row__body p { font-size: 12px; }
-  .explore-row__link { font-size: 10px; padding: 8px; }
+  .explore-row__link { margin-left: 84px; }
 }
 
 /* EXPLORE spacing: keep the gap above and below the panel visually equal.
@@ -393,5 +363,39 @@ video {
 @media (max-width: 620px) {
   .photos-section {
     padding-bottom: 6px;
+  }
+}
+
+
+/* Final affiliate refinements: neutral title and protected button arrow spacing. */
+.explore-section__heading h2 span {
+  color: var(--text);
+}
+
+.explore-row__link {
+  justify-content: flex-start;
+  gap: 10px;
+  padding-left: 13px;
+  padding-right: 13px;
+  min-width: 0;
+}
+
+.explore-row__link > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.explore-row__link .explore-section__arrow {
+  flex: 0 0 auto;
+  margin-left: auto;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .explore-row__link {
+    gap: 8px;
+    padding-left: 11px;
+    padding-right: 11px;
   }
 }
